@@ -92,8 +92,14 @@ class ConsistentHashing:
 
 
     def get_server(self, key):
+        if not self.ring:
+            return None
+
         key_pos = self.get_hash(key)
         idx = bisect.bisect_left(self.ring, key_pos)
+
+        idx %= len(self.ring)
+
         return self.nodes[self.ring[idx]]
 
 
